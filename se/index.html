@@ -9,7 +9,7 @@
 </head>
 <body>
 <tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play Aistikoneet SE.</tw-noscript></noscript></tw-story>
-<tw-storydata name="Aistikoneet SE" startnode="13" creator="Twine" creator-version="2.11.1" format="Harlowe" format-version="3.3.9" ifid="b5a4d864-bd72-4a1b-8664-3f40ca3ca096" options="" tags="" zoom="0.6" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">tw-story {
+<tw-storydata name="Aistikoneet SE" startnode="13" creator="Twine" creator-version="2.12.0" format="Harlowe" format-version="3.3.9" ifid="b5a4d864-bd72-4a1b-8664-3f40ca3ca096" options="" tags="" zoom="0.6" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">tw-story {
   background-color: white;
   color: black;
   font-size: 20px;
@@ -84,28 +84,28 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Kopiera exempelkoden till Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Nimetään Led-valo muuttujana ”led1” ja kirjoitetaan sen arvoksi digitaaliportin
-// numero, johon se on Arduinossa kiinnitetty. Muuttujaa ”led1” käytetään myöhemmin
-// koodissa viittaamaan Lediin, joka on tässä kytketty digitaaliporttiin 13.
-// Samoin nimetään nappi. Napin tilaa tarvitsemme myöhemmin, joten asetetaan sen arvoksi LOW.
+&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Vi namnger LED-lampan med variabeln &quot;led1&quot; och anger numret på den digitala pin 
+// som LED-lampan är ansluten till på Arduino-kortet. Variabeln &quot;led1&quot; används senare 
+// i koden för att hänvisa till LED-lampan, som i det här exemplet är ansluten till digital pin 13. 
+// På samma sätt namnger vi knappen. Vi behöver knappens tillstånd senare, så vi ger //variabeln värdet LOW.
 int nappi = 2;
 int led1 = 13;
 byte napintila = LOW;
 
-// Setup()-toiminto suoritetaan kerran, kun Arduino käynnistyy. Alla oleva funktio
-// kertoo Arduinolle, että haluamme ohjata 1. Ledin toimintaa ja saada tietoa napista.
+// Setup()-funktionen körs en gång när Arduino startar. Funktionen nedan berättar för Arduino 
+// att vi vill styra LED-lampan och få information från knappen. 
 void setup() {
   pinMode(led1, OUTPUT);
   pinMode(nappi, INPUT);
 }
 
-// Loop()-toiminnon sisällä olevaa koodia toistetaan niin kauan kuin Arduinolla on virtaa.
-// Alla oleva koodi saa Ledin syttymään kun nappia painaa.
+// Koden inuti loop()-funktionen upprepas så länge Arduino har ström. 
+// Koden nedan gör att LED-lampan tänds när du trycker på knappen. 
 void loop() {
   napintila = digitalRead(nappi);
   if (napintila == HIGH) {
     digitalWrite(led1, HIGH);
-    delay(1000);  // Tätä lukua muuttamalla voit määritellä kauanko valo on päällä nappia painaessa
+    delay(1000);  // Ändra det här värdet för att bestämma hur länge lampan ska vara tänd när du trycker på knappen
   } else {
     digitalWrite(led1, LOW);
   }
@@ -138,40 +138,41 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Kopiera exempelkoden till Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Nimetään Led-valo muuttujana ”led1” ja kirjoitetaan sen arvoksi digitaaliportin
-// numero, johon se on Arduinossa kiinnitetty. Muuttujaa ”led1” käytetään myöhemmin
-// koodissa viittaamaan Lediin, joka on tässä kytketty digitaaliporttiin 13.
+&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Vi namnger LED-lampan med variabeln &quot;led1&quot; och anger numret på den digitala pin som 
+//LED-lampan är ansluten till på Arduino-kortet.  
+// Variabeln ”led1” används senare i koden för att hänvisa till LED-lampan. 
+// I det här exemplet är LED-lampan ansluten till digital pin 13. 
 int led1 = 13;    // Ledin 1 pinni
 int trigPin = 3;  // TRIG-pinni
 int echoPin = 2;  // ECHO-pinni
 float duration_us, distance_cm;
 
-// Setup()-toiminto suoritetaan kerran, kun Arduino käynnistyy. Alla oleva funktio
-// kertoo Arduinolle, että haluamme ohjata 1. ledin toimintaa.
+// Setup()-funktionen körs en gång när Arduino startar. Funktionen nedan berättar för
+// Arduino hur vi vill använda de olika pinnarna. 
 void setup() {
-  Serial.begin(9600);  // Avataan sarjamonitori yhteys tietokoneelle
+  Serial.begin(9600);  // Öppnar den seriella kommunikationen mellan Arduino och datorn
   pinMode(trigPin, OUTPUT);
   pinMode(echoPin, INPUT);
   pinMode(led1, OUTPUT);
 }
 
-// Loop()-toiminnon sisällä olevaa koodia toistetaan niin kauan kuin Arduinolla on virtaa.
-// Alla oleva koodi saa ledin syttymään ja sammumaan etäisyyden mukaan.
+// Koden inuti loop()-funktionen upprepas så länge Arduino har ström. 
+// Koden nedan gör att LED-lampan tänds eller släcks beroende på avståndet. 
 void loop() {
   digitalWrite(trigPin, HIGH);
   delayMicroseconds(10);
   digitalWrite(trigPin, LOW);
   duration_us = pulseIn(echoPin, HIGH);
 
-  // Lasketaan etäisyys:
+  // Vi räknar ut avståndet: 
   distance_cm = 0.017 * duration_us;
 
-  Serial.println(distance_cm);  // Lähetetään etäisyys tietokoneelle luettavaksi sarjamonitorista
+  Serial.println(distance_cm);   // Skickar avståndet till datorn så att det kan läsas i Serial Monitor
 
-  if (distance_cm &gt; 10) {      // Jos setäisyys on suurempi kuin 10cm, toteutetaan tämä komento
-    digitalWrite(led1, LOW);   // LED on pois päältä
-  } else {                     // Jos if ei toteudu, toteutetaan tämä komento
-    digitalWrite(led1, HIGH);  // LED on päällä
+  if (distance_cm &gt; 10) {      // Om avståndet är större än 10 cm körs detta kommando
+    digitalWrite(led1, LOW);  // LED-lampan är släckt
+  } else {                     // Om villkoret i if-satsen inte uppfylls körs detta kommando
+    digitalWrite(led1, HIGH);  // LED-lampan är tänd
   }
 }
 `&lt;/pre&gt;&lt;/div&gt;
@@ -203,29 +204,30 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Kopiera exempelkoden till Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Nimetään led-valo muuttujana ”led1” ja kirjoitetaan sen arvoksi digitaaliportin
-// numero, johon se on Arduinossa kiinnitetty. Muuttujaa ”led1” käytetään myöhemmin
-// koodissa viittaamaan Lediin, joka on tässä kytketty digitaaliporttiin 9
-// Samoin nimetään valoisuutta mittaava sensori siitä käytettävällä lyhenteellä &quot;ldr&quot; (light dependant resistor).
+&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Vi namnger LED-lampan med variabeln  &quot;led1&quot; 
+// och anger numret på den digitala pin som LED-lampan är ansluten 
+// till på Arduino-kortet. Variabeln &quot;led1&quot; används senare i koden 
+// för att hänvisa till LED-lampan, som i det här exemplet är ansluten till digital pin 9. 
+// På samma sätt namnger vi sensorn som mäter ljusstyrkan med förkortningen &quot;ldr&quot; (light dependent resistor).
 int led1 = 9;
 int ldr = A0;
 
-// Setup()-toiminto suoritetaan kerran, kun Arduino käynnistyy. Alla oleva funktio
-// kertoo Arduinolle, että haluamme ohjata 1. ledin toimintaa ja saada tietoa ldr:stä.
+// Setup()-funktionen körs en gång när Arduino startar. Funktionen nedan berättar för Arduino 
+// att vi vill styra LED-lampan och få information från LDR-sensorn. 
 void setup() {
-  Serial.begin(9600);  // Avataan sarjamonitori yhteys tietokoneelle
+  Serial.begin(9600);  // Öppnar en seriell anslutning till datorn
   pinMode(led1, OUTPUT);
   pinMode(ldr, INPUT);
 }
 
-// Loop()-toiminnon sisällä olevaa koodia toistetaan niin kauan kuin Arduinolla on virtaa.
-// Alla oleva koodi saa Ledin syttymään pimeässä ja sammumaan valoisassa.
+// Koden inuti loop()-funktionen upprepas så länge Arduino har ström. 
+// Koden nedan gör att LED-lampan tänds när det är mörkt och släcks när det är ljust. 
 void loop() {
   int ldrStatus = analogRead(ldr);
 
-  Serial.println(ldrStatus); // Lähetetään ldrStatus tietokoneelle luettavaksi sarjamonitorista
+  Serial.println(ldrStatus); // Skickar värdet från ldrStatus till datorn, där det visas i Serial Monitor. 
 
-  if (ldrStatus &gt;= 400) {  // Vaihtamalla tätä lukua pienemmäksi saat valon syttymään pienemmästä varjosta
+  if (ldrStatus &gt;= 400) {  // Om du ändrar värdet till ett mindre tal tänds lampan redan vid mindre skugga
     digitalWrite(led1, HIGH);
   } else {
     digitalWrite(led1, LOW);
@@ -259,31 +261,31 @@ alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/koodausalusta.png&quot;
 alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 * Kopiera exempelkoden till Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Nimetään painonappi muuttujana ”nappi” ja kirjoitetaan sen arvoksi digitaaliportin
-// numero, johon se on Arduinossa kiinnitetty. Muuttujaa ”nappi” käytetään myöhemmin
-// koodissa viittaamaan painonappiin, joka on tässä kytketty digitaaliporttiin 2.
-// Samoin nimetään kaiutin.
+&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Vi namnger tryckknappen med variabeln &quot;nappi&quot; och anger numret på den digitala pin 
+// som knappen är ansluten till på Arduino-kortet. Variabeln &quot;nappi&quot; används senare 
+// i koden för att hänvisa till tryckknappen, som i det här exemplet är ansluten till digital pin 2. 
+// På samma sätt namnger vi högtalaren (kaiutin). 
 
 int nappi = 2;
 int kaiutin = 3;
 byte napintila = LOW;
 
-// Setup()-toiminto suoritetaan kerran, kun Arduino-levy käynnistyy. Alla oleva funktio
-// kertoo Arduinolle, että haluamme ohjata kaiuttimen oimintaa ja saada tietoa napista.
+// Setup()-funktionen körs en gång när Arduino-kortet startar. Funktionen nedan berättar för 
+// Arduino att vi vill styra högtalaren och få information från knappen. 
 void setup() {
   pinMode(nappi, INPUT);
   pinMode(kaiutin, OUTPUT);
 }
 
-// Loop()-toiminnon sisällä olevaa koodia toistetaan niin kauan kuin Arduinolla on virtaa.
-// Alla oleva koodi saa kaiuttimen pitämään ääntä kun nappia painaa.
+// Koden inuti loop()-funktionen upprepas så länge Arduino har ström. 
+// Koden nedan gör att högtalaren spelar ett ljud när du trycker på knappen. 
 void loop() {
   napintila = digitalRead(nappi);
 
-  if (napintila == HIGH) {  // Jos nappi on alhaalla, toteutetaan komento
-    tone(kaiutin, 262);     // Kaiutin  päälle 262Hz taajuudella
-  } else {                  // Jos if ei toteudu, toteutetaan tämä komento
-    noTone(kaiutin);        // Kaiutin pois päältä
+  if (napintila == HIGH) {  // Om knappen är nedtryckt körs detta kommando
+    tone(kaiutin, 262);     // Slår på högtalaren med frekvensen 262 Hz
+  } else {                  // Om villkoret i if-satsen inte uppfylls körs detta kommando
+    noTone(kaiutin);        // Stänger av högtalaren
   }
 }
 `&lt;/pre&gt;&lt;/div&gt;
@@ -314,41 +316,41 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Kopiera exempelkoden till Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Nimetään kaiutin muuttujana &quot;kaiutin&quot; ja kirjoitetaan sen arvoksi digitaaliportin
-// numero, johon se on Arduinossa kiinnitetty. Muuttujaa &quot;kaiutin&quot; käytetään myöhemmin
-// koodissa viittaamaan kaiutin, joka on tässä kytketty digitaaliporttiin 3.
-int kaiutin = 6;  // Kaiuttimen pinni
-int trigPin = 3;  // TRIG-pinni
-int echoPin = 2;  // ECHO-pinni
+&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Vi namnger högtalaren med variabeln &quot;kaiutin&quot; och anger numret på den digitala pin 
+// som högtalaren är ansluten till på Arduino-kortet. Variabeln &quot;kaiutin&quot; används senare 
+// i koden för att hänvisa till högtalaren, som i det här exemplet är ansluten till digital pin 6. 
+int kaiutin = 6;  // Pinnen som högtalaren är ansluten till
+int trigPin = 3;  // TRIG-pinnen
+int echoPin = 2;  // ECHO-pinnen
 float duration_us, distance_cm;
 
-// Setup()-toiminto suoritetaan kerran, kun Arduino käynnistyy. Alla oleva funktio
-// kertoo Arduinolle, että haluamme ohjata kaiuttimen toimintaa.
+// Setup()-funktionen körs en gång när Arduino startar. Funktionen nedan berättar för Arduino 
+// att vi vill styra högtalaren. 
 void setup() {
-  Serial.begin(9600);  // Avataan sarjamonitori yhteys tietokoneelle
+  Serial.begin(9600);  // Öppnar den seriella kommunikationen mellan Arduino och datorn
   pinMode(trigPin, OUTPUT);
   pinMode(echoPin, INPUT);
   pinMode(kaiutin, OUTPUT);
 }
 
-// Loop()-toiminnon sisällä olevaa koodia toistetaan niin kauan kuin Arduinolla on virtaa.
-// Alla oleva koodi saa ledin syttymään ja sammumaan etäisyyden mukaan.
+// Koden inuti loop()-funktionen upprepas så länge Arduino har ström. 
+// Koden nedan gör att högtalaren spelar ett ljud när avståndet är tillräckligt kort. 
 void loop() {
   digitalWrite(trigPin, HIGH);
   delayMicroseconds(10);
   digitalWrite(trigPin, LOW);
   duration_us = pulseIn(echoPin, HIGH);
 
-  // Lasketaan etäisyys:
+ // Vi räknar ut avståndet:
   distance_cm = 0.017 * duration_us;
 
-  Serial.println(distance_cm);  // Lähetetään etäisyys tietokoneelle luettavaksi sarjamonitorista
+  Serial.println(distance_cm);  // Skickar värdet från distance_cm till datorn, där det visas i Serial Monitor
 
-  if (distance_cm &lt; 10) {  // Jos setäisyys on pienempi kuin 10cm, toteutetaan tämä komento
-    tone(kaiutin, 262);    // Kaiutin päälle Taajuudella 262Hz
-    delay(500);            // Tätä lukua muuttamalla voit määritellä kauanko ääntä soitetaan
-  } else {                 // Jos &quot;if&quot; ei toteudu, toteutetaan tämä komento
-    noTone(kaiutin);       // Kaiutin pois päältä
+  if (distance_cm &lt; 10) {  // Om avståndet är mindre än 10 cm körs detta kommando
+    tone(kaiutin, 262);    // Slår på högtalaren med frekvensen 262 Hz
+    delay(500);            // Ändra det här värdet för att bestämma hur länge ljudet ska spelas
+  } else {                 // Om villkoret i if-satsen inte uppfylls körs detta kommando
+    noTone(kaiutin);       // Stänger av högtalaren
   }
 }
 `&lt;/pre&gt;&lt;/div&gt;
@@ -379,32 +381,32 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Kopiera exempelkoden till Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Nimetään Led-valo muuttujana ”led1” ja kirjoitetaan sen arvoksi digitaaliportin
-// numero, johon se on Arduinossa kiinnitetty. Muuttujaa ”led1” käytetään myöhemmin
-// koodissa viittaamaan Lediin, joka on tässä kytketty digitaaliporttiin 9
-// Samoin nimetään valoisuutta mittaava sensori siitä käytettävällä lyhenteellä &quot;ldr&quot; (light dependant resistor).
+&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Vi namnger högtalaren med variabeln &quot;kaiutin&quot; och anger numret på den digitala pin 
+// som högtalaren är ansluten till på Arduino-kortet. Variabeln &quot;kaiutin&quot; används senare 
+// i koden för att hänvisa till högtalaren, som i det här exemplet är ansluten till digital pin 3. 
+// På samma sätt namnger vi sensorn som mäter ljusstyrkan med förkortningen &quot;ldr&quot;  (light dependent resistor). 
 int kaiutin = 3;
 int ldr = A0;
 
-// Setup()-toiminto suoritetaan kerran, kun Arduino-levy käynnistyy. Alla oleva funktio
-// kertoo Arduinolle, että haluamme ohjata 1. Ledin toimintaa ja saada tietoa ldr:stä.
+// Setup()-funktionen körs en gång när Arduino-kortet startar. Funktionen nedan berättar för 
+// Arduino att vi vill styra högtalaren och få information från LDR-sensorn. 
 void setup() {
-  Serial.begin(9600);  // Avataan sarjamonitori yhteys tietokoneelle
+  Serial.begin(9600);  // Öppnar en seriell anslutning till datorn
   pinMode(kaiutin, OUTPUT);
   pinMode(ldr, INPUT);
 }
 
-// Loop()-toiminnon sisällä olevaa koodia toistetaan niin kauan kuin Arduinolla on virtaa.
-// Alla oleva koodi saa kaiuttimen päälle ja pois valotilanteen mukaan.
+// Koden inuti loop()-funktionen upprepas så länge Arduino har ström. 
+// Koden nedan slår på och av högtalaren beroende på ljusförhållandena. 
 void loop() {
   int ldrStatus = analogRead(ldr);
 
-  Serial.println(ldrStatus);  // Lähetetään ldrStatus tietokoneelle luettavaksi sarjamonitorista
+  Serial.println(ldrStatus);  // Skickar värdet från ldrStatus till datorn, där det visas i Serial Monitor 
 
-  if (ldrStatus &gt; 400) {  // Jos valotilanne on alle tämän luvun
-    tone(kaiutin, 262);   // Kaiutin  päälle 262Hz taajuudella
-  } else {                // Jos &quot;if&quot; ei toteudu, toteutetaan tämä komento
-    noTone(kaiutin);      // Kaiutin pois päältä
+  if (ldrStatus &gt; 400) {  // Om värdet från LDR-sensorn är större än 400
+    tone(kaiutin, 262);   // Slår på högtalaren med frekvensen 262 Hz
+  } else {                // Om villkoret i if-satsen inte uppfylls körs detta kommando
+    noTone(kaiutin);      // Stänger av högtalaren
   }
 }
 `&lt;/pre&gt;&lt;/div&gt;
@@ -444,24 +446,24 @@ int servoPin = 6;
 int kulma = 0;
 byte napintila = LOW;
 
-// Setup()-toiminto suoritetaan kerran, kun Arduino käynnistyy.
+// Setup()-funktionen körs en gång när Arduino startar.
 void setup() {
   myservo.attach(servoPin);
   pinMode(nappi, INPUT);
 }
 
-// Loop()-toiminnon sisällä olevaa koodia toistetaan niin kauan kuin Arduinolla on virtaa.
+// Koden inuti loop()-funktionen upprepas så länge Arduino har ström.
 void loop() {
   napintila = digitalRead(nappi);
 
-  if (napintila == HIGH) {  // Kun nappia painetaan toteutetaan alla oleva if-else
-    if (kulma == 0) {      // Jos arduino on kulmassa 0, muutetaan asento kulmaan 90 astetta
+  if (napintila == HIGH) {  // När du trycker på knappen körs if-else-satsen nedan
+    if (kulma == 0) {      //Om arduino vinkel är 0 grader ändras den till 90 grader
       kulma = 90;
-    } else if (kulma == 90) {  // Jos arduino on kulmassa 90, muutetaan asento kulmaan 0 astetta
+    } else if (kulma == 90) {  // Om arduino vinkel är 90 grader ändras den till 0 grader
       kulma = 0;
     }
-    myservo.write(kulma);  // Tämä muuttaa servon asentoa &quot;kulma&quot; muuttujan mukaisesti
-    delay(500); // Otetaan huomioon aika kauan servolla kestää kääntyä haluttuun asentoon
+    myservo.write(kulma);  // Ändrar servons vinkel enligt värdet i variabeln &quot;kulma&quot;
+    delay(500); // Ger servon tid att nå den nya positionen
   }
 }
 `&lt;/pre&gt;&lt;/div&gt;
@@ -498,18 +500,18 @@ Servo myservo;
 int servoPin = 6;
 int ldr = A0;
 
-// Setup()-toiminto suoritetaan kerran, kun Arduino-levy käynnistyy.
+// Setup()-funktionen körs en gång när Arduino-kortet startar.
 void setup() {
-  Serial.begin(9600);  // Avataan sarjamonitori yhteys tietokoneelle
+  Serial.begin(9600);  // Öppnar den seriella kommunikationen mellan Arduino och datorn
   myservo.attach(servoPin);
 }
 
-// Loop()-toiminnon sisällä olevaa koodia toistetaan niin kauan kuin Arduinolla on virtaa.
+// Koden inuti loop()-funktionen upprepas så länge Arduino har ström.
 void loop() {
   int ldrStatus = analogRead(ldr);
 
-  Serial.println(ldrStatus);                    // Lähetetään ldrStatus tietokoneelle luettavaksi sarjamonitorista
-  int angle = map(ldrStatus, 200, 700, 0, 180);  // Muutetaan ldrStatus kulmaksi muuttujaan angle
+  Serial.println(ldrStatus);  // Skickar värdet från ldrStatus till datorn, där det visas i Serial Monitor 
+  int angle = map(ldrStatus, 200, 700, 0, 180);  // Omvandlar värdet från ldrStatus till en vinkel och sparar den i variabeln angle
   myservo.write(angle);
 }
 `&lt;/pre&gt;&lt;/div&gt;
@@ -548,7 +550,7 @@ int echoPin = 2;  // ECHO-pinni
 int servoPin = 6;
 float duration_us, distance_cm;
 
-// Setup()-toiminto suoritetaan kerran, kun Arduino-levy käynnistyy.
+// Setup()-funktionen körs en gång när Arduino startar.
 void setup() {
   Serial.begin(9600);
   myservo.attach(6);
@@ -556,24 +558,24 @@ void setup() {
   pinMode(echoPin, INPUT);
 }
 
-// Loop()-toiminnon sisällä olevaa koodia toistetaan niin kauan kuin Arduinolla on virtaa.
+// Koden inuti loop()-funktionen upprepas så länge Arduino har ström.
 void loop() {
   digitalWrite(trigPin, HIGH);
   delayMicroseconds(10);
   digitalWrite(trigPin, LOW);
   duration_us = pulseIn(echoPin, HIGH);
 
-  // Lasketaan etäisyys:
+  // Vi räknar ut avståndet:
   distance_cm = 0.017 * duration_us;
 
-  Serial.println(distance_cm);  // Lähetetään etäisyys tietokoneelle luettavaksi sarjamonitorista
+  Serial.println(distance_cm);  // Skickar värdet från distance_cm till datorn, där det visas i Serial Monitor 
 
-  if (distance_cm &lt; 20) {                              // jos setäisyys on pienempi kuin 20cm, toteutetaan tämä komento
-    myservo.write(0);                                  // käännetään servo 0 asteeseen
-  } else if (distance_cm &gt;= 20 &amp;&amp; distance_cm &lt; 40) {  // jos etäisyys on 20cm ja 40cm välillä, toteutetaan tämä komento
-    myservo.write(90);                                 // käännetään servo 90 asteeseen
-  } else {                                             //jos ylemmät ehdot eivät toteudu, toteutetaan tämä komento
-    myservo.write(180);                                // Käännetään servo 180 asteeseen
+  if (distance_cm &lt; 20) {                              // Om avståndet är mindre än 20 cm körs detta kommando
+    myservo.write(0);                                  // Vrid servon till 0 grader
+  } else if (distance_cm &gt;= 20 &amp;&amp; distance_cm &lt; 40) {  //Om avståndet är mellan 20 cm och 40 cm körs detta kommando
+    myservo.write(90);                                 // Vrid servon till 90 grader
+  } else {                                             //Om inget av villkoren ovan uppfylls körs detta kommando
+    myservo.write(180);                                // Vrid servon till 180 grader
   }
   delay(500);
 }
@@ -616,7 +618,7 @@ Nästa steg är att bestämma vilka delar du vill använda i din Arduino. Nedan 
 (link: &quot;Gå till instruktionerna&quot;)[(if: $ulostulo is &quot;LED&quot; and $sensori is &quot;Avstånd&quot;)[(go-to: &quot;Easy: LED &amp; Distance&quot;)]
 (else-if: $ulostulo is &quot;LED&quot; and $sensori is &quot;Ljusnivå&quot; )[(go-to: &quot;Easy: LED &amp; Light level&quot;)]
 (else-if: $ulostulo is &quot;LED&quot; and $sensori is &quot;Knapp&quot; )[(go-to: &quot;Easy: LED &amp; Button&quot;)]
-(else-if: $ulostulo is &quot;Högtalare&quot; and $sensori is &quot;Avstånd&quot;)[(go-to: &quot;Easy: Speaker &amp; Distance&quot;)]
+(else-if: $ulostulo is &quot;Högtalare&quot; and $sensori is &quot;Avstånd&quot;)[(go-to: &quot;Easy: Speaker &amp; Avstånd&quot;)]
 (else-if: $ulostulo is &quot;Högtalare&quot; and $sensori is &quot;Ljusnivå&quot; )[(go-to: &quot;Easy: Speaker &amp; Light level&quot;)]
 (else-if: $ulostulo is &quot;Högtalare&quot; and $sensori is &quot;Knapp&quot; )[(go-to: &quot;Easy: Speaker &amp; Button&quot;)]]</tw-passagedata><tw-passagedata pid="15" name="utmanande" tags="" position="1075,325" size="100,100">&lt;img
 src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/juniorlogo.png&quot;
