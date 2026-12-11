@@ -1,0 +1,71 @@
+/* Arduino: highlight.js theme modelled on the Arduino IDE 2.x light theme */
+
+pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em;
+  font-family: "Droid Sans Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 19px;
+}
+
+code.hljs { padding: 3px 5px; }
+
+/* Background and normal text (dark slate grey) */
+.hljs {
+  background: #ffffff;
+  color: #4e5b61;
+}
+
+/* Comments: light grey */
+.hljs-comment,
+.hljs-quote {
+  color: #95a5a6;
+}
+
+/* Types and keywords: void, int, if, for, return ... (teal) */
+.hljs-keyword,
+.hljs-type {
+  color: #00979d;
+}
+
+/* Functions: setup, loop, pinMode, digitalWrite, delay (orange) */
+.hljs-title,
+.hljs-title.function_,
+.hljs-built_in {
+  color: #d35400;
+}
+
+/* Constants: LED_BUILTIN, HIGH, LOW, OUTPUT (same as normal text) */
+.hljs-literal,
+.hljs-variable,
+.hljs-params {
+  color: #4e5b61;
+}
+
+/* Numbers */
+.hljs-number {
+  color: #4e5b61;
+}
+
+/* Strings */
+.hljs-string {
+  color: #005c5f;
+}
+
+/* #include, #define */
+.hljs-meta,
+.hljs-meta .hljs-keyword {
+  color: #5e6d03;
+}
+.hljs-meta .hljs-string {
+  color: #005c5f;
+}
+
+/* Links inside comments are underlined in the IDE */
+.hljs-comment .hljs-link {
+  text-decoration: underline;
+}
+
+.hljs-emphasis { font-style: italic; }
+.hljs-strong   { font-weight: bold; }
