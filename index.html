@@ -9,7 +9,7 @@
 </head>
 <body>
 <tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play Aistikoneet.</tw-noscript></noscript></tw-story>
-<tw-storydata name="Aistikoneet" startnode="1" creator="Twine" creator-version="2.11.1" format="Harlowe" format-version="3.3.9" ifid="3310A21F-80BE-424B-83E5-0D1408EE0939" options="" tags="" zoom="0.6" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">tw-story {
+<tw-storydata name="Aistikoneet" startnode="1" creator="Twine" creator-version="2.12.1" format="Harlowe" format-version="3.3.9" ifid="3310A21F-80BE-424B-83E5-0D1408EE0939" options="" tags="" zoom="0.6" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">tw-story {
   background-color: white;
   color: black;
   font-size: 20px;
@@ -47,6 +47,18 @@ pre {
   overflow: overlay;
 }
 
+pre {
+  border: 2px solid #cccccc;     /* border colour and thickness */
+  border-radius: 8px;            /* rounded corners (0 = square) */
+  overflow: hidden;              /* keeps the rounded corners clean */
+  margin: 1em 0;                 /* space above and below the block */
+}
+
+pre code.hljs {
+  background: #f5f5f5;           /* background colour */
+  padding: 1em;                  /* space between the border and the code */
+}
+
 .lang {
   color: #000000;
 }
@@ -58,11 +70,51 @@ pre {
 	favicon.type = "image/png";
 	favicon.href = "https://aaltojunior.github.io/Aistikoneet/images/juniorlogo.png";
 	document.head.appendChild(favicon);
-}());</script><tw-tag name="Valmis" color="green"></tw-tag><tw-passagedata pid="1" name="Aloitus" tags="" position="1000,200" size="100,100">(align: &quot;===&gt;&quot;)[&lt;a class=&quot;lang&quot; href=&quot;https://aaltojunior.github.io/Aistikoneet/en/&quot;&gt;In English!&lt;/a&gt;]
+}());
+
+
+(function () {
+  var base = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/';
+
+  // Arduino IDE 2 theme
+  var css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = 'https://aaltojunior.github.io/Aistikoneet/styles/arduino.css';
+  document.head.appendChild(css);
+
+  // Load highlight.js first, then the Arduino language, then highlight
+  loadScript(base + 'highlight.min.js', function () {
+    loadScript(base + 'languages/arduino.min.js', function () {
+      hljs.configure({ ignoreUnescapedHTML: true });
+      highlightAll();
+      // Harlowe redraws the page on every passage, so re-run on changes
+      new MutationObserver(highlightAll)
+        .observe(document.body, { childList: true, subtree: true });
+    });
+  });
+
+  function loadScript(src, done) {
+    var s = document.createElement('script');
+    s.src = src;
+    s.onload = done;
+    document.head.appendChild(s);
+  }
+
+  function highlightAll() {
+    document.querySelectorAll('pre code:not([data-highlighted])').forEach(function (el) {
+      // Harlowe turns newlines into <br>; convert back or lines merge
+      el.querySelectorAll('br').forEach(function (br) { br.replaceWith('\n'); });
+      el.textContent = el.textContent.trim();
+      hljs.highlightElement(el);
+    });
+  }
+})();</script><tw-tag name="Valmis" color="green"></tw-tag><tw-passagedata pid="1" name="Aloitus" tags="" position="1000,200" size="100,100">(align: &quot;===&gt;&quot;)[&lt;a class=&quot;lang&quot; href=&quot;https://aaltojunior.github.io/Aistikoneet/en/&quot;&gt;In English!&lt;/a&gt;]
 (align: &quot;===&gt;&quot;)[&lt;a class=&quot;lang&quot; href=&quot;https://aaltojunior.github.io/Aistikoneet/se/&quot;&gt;På Svenska!&lt;/a&gt;]
-&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+
+(set: $logo to &quot;&lt;img src=&#39;https://aaltojunior.github.io/Aistikoneet/images/juniorlogo.png&#39;
+alt=&#39;Logo&#39; width=&#39;100&#39;&gt;&quot;)
+
+$logo
 
 ### Arduino ja sensorit
 Tervetuloa käyttämään Aalto-yliopisto Juniorin Arduino-ohjeita! Tämä ohje antaa sinulle tarvikelistan, kytkentäohjeet ja mallikoodin tekemiesi valintojen perusteella.
@@ -78,9 +130,8 @@ Tervetuloa käyttämään Aalto-yliopisto Juniorin Arduino-ohjeita! Tämä ohje 
 * osaat käyttää Aduinoja tai koodaus on jo tuttua
 * haluat käyttää projektissasi servo-moottoria
 (align:&quot;&lt;==&quot;)+(box:&quot;=XX=&quot;)[[[haastava]]]
-|==|</tw-passagedata><tw-passagedata pid="2" name="Haastava: Kaiutin &amp; lämpötila" tags="" position="800,975" size="100,100"></tw-passagedata><tw-passagedata pid="3" name="Haastava: Led &amp; lämpötila" tags="" position="600,975" size="100,100"></tw-passagedata><tw-passagedata pid="4" name="Haastava: Servo &amp; etäisyys" tags="Valmis" position="1000,600" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/images/juniorlogo.png&quot;
-alt=&quot;Tarvikkeet&quot; width=&quot;100&quot;&gt;
+|==|</tw-passagedata><tw-passagedata pid="2" name="Haastava: Kaiutin &amp; lämpötila" tags="" position="800,975" size="100,100"></tw-passagedata><tw-passagedata pid="3" name="Haastava: Led &amp; lämpötila" tags="" position="600,975" size="100,100"></tw-passagedata><tw-passagedata pid="4" name="Haastava: Servo &amp; etäisyys" tags="Valmis" position="1000,600" size="100,100">$logo
+
 ###Servo ja etäisyys-sensori
 
  &#39;&#39;1. Tarvitset seuraavat osat&#39;&#39;
@@ -104,7 +155,8 @@ alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/images/koodausalusta.png&quot;
 alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 * Kopioi alta esimerkkikoodi ohjelmaan:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`#include &lt;Servo.h&gt;
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+#include &lt;Servo.h&gt;
 
 Servo myservo;
 int trigPin = 3;  // TRIG-pinni
@@ -141,11 +193,10 @@ void loop() {
   }
   delay(500);
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Lataa koodi ja olet valmis!
- * Voit muokata ja siirrellä koodin osia, jos haluat saada sen toimimaan eri tavalla</tw-passagedata><tw-passagedata pid="5" name="Haastava: Servo &amp; lämpötila" tags="" position="1000,975" size="100,100"></tw-passagedata><tw-passagedata pid="6" name="Haastava: Servo &amp; painonappi" tags="Valmis" position="1000,850" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/images/juniorlogo.png&quot;
-alt=&quot;Tarvikkeet&quot; width=&quot;100&quot;&gt;
+ * Voit muokata ja siirrellä koodin osia, jos haluat saada sen toimimaan eri tavalla</tw-passagedata><tw-passagedata pid="5" name="Haastava: Servo &amp; lämpötila" tags="" position="1000,975" size="100,100"></tw-passagedata><tw-passagedata pid="6" name="Haastava: Servo &amp; painonappi" tags="Valmis" position="1000,850" size="100,100">$logo
+
 ###Servo ja painonappi
 
  &#39;&#39;1. Tarvitset seuraavat osat&#39;&#39;
@@ -170,7 +221,8 @@ alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/images/koodausalusta.png&quot;
 alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 * Kopioi alta esimerkkikoodi ohjelmaan:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`#include &lt;Servo.h&gt;
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+#include &lt;Servo.h&gt;
 
 Servo myservo;
 int nappi = 2;
@@ -198,11 +250,10 @@ void loop() {
     delay(500); // Otetaan huomioon aika kauan servolla kestää kääntyä haluttuun asentoon
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Lataa koodi ja olet valmis!
- * Voit muokata ja siirrellä koodin osia, jos haluat saada sen toimimaan eri tavalla</tw-passagedata><tw-passagedata pid="7" name="Haastava: Servo &amp; valoisuus" tags="Valmis" position="1000,725" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/images/juniorlogo.png&quot;
-alt=&quot;Tarvikkeet&quot; width=&quot;100&quot;&gt;
+ * Voit muokata ja siirrellä koodin osia, jos haluat saada sen toimimaan eri tavalla</tw-passagedata><tw-passagedata pid="7" name="Haastava: Servo &amp; valoisuus" tags="Valmis" position="1000,725" size="100,100">$logo
+
 ###Servo ja valoisuus
 
  &#39;&#39;1. Tarvitset seuraavat osat&#39;&#39;
@@ -226,7 +277,8 @@ alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/images/koodausalusta.png&quot;
 alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 * Kopioi alta esimerkkikoodi ohjelmaan:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`#include &lt;Servo.h&gt;
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+#include &lt;Servo.h&gt;
 
 Servo myservo;
 int servoPin = 6;
@@ -246,11 +298,10 @@ void loop() {
   int angle = map(ldrStatus, 200, 700, 0, 180);  // Muutetaan ldrStatus kulmaksi muuttujaan angle
   myservo.write(angle);
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Lataa koodi ja olet valmis!
- * Voit muokata ja siirrellä koodin osia, jos haluat saada sen toimimaan eri tavalla</tw-passagedata><tw-passagedata pid="8" name="Helppo: Kaiutin &amp; etäisyys" tags="Valmis" position="800,600" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/images/juniorlogo.png&quot;
-alt=&quot;Tarvikkeet&quot; width=&quot;100&quot;&gt;
+ * Voit muokata ja siirrellä koodin osia, jos haluat saada sen toimimaan eri tavalla</tw-passagedata><tw-passagedata pid="8" name="Helppo: Kaiutin &amp; etäisyys" tags="Valmis" position="800,600" size="100,100">$logo
+
 ###Kaiutin ja etäisyys-sensori
 
 &#39;&#39;1. Tarvitset seuraavat osat&#39;&#39;
@@ -274,7 +325,8 @@ alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/images/koodausalusta.png&quot;
 alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 * Kopioi alta esimerkkikoodi ohjelmaan:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Nimetään kaiutin muuttujana &quot;kaiutin&quot; ja kirjoitetaan sen arvoksi digitaaliportin
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+// Nimetään kaiutin muuttujana &quot;kaiutin&quot; ja kirjoitetaan sen arvoksi digitaaliportin
 // numero, johon se on Arduinossa kiinnitetty. Muuttujaa &quot;kaiutin&quot; käytetään myöhemmin
 // koodissa viittaamaan kaiutin, joka on tässä kytketty digitaaliporttiin 3.
 int kaiutin = 6;  // Kaiuttimen pinni
@@ -311,11 +363,10 @@ void loop() {
     noTone(kaiutin);       // Kaiutin pois päältä
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Lataa koodi ja olet valmis!
- * Voit muokata ja siirrellä koodin osia, jos haluat saada sen toimimaan eri tavalla</tw-passagedata><tw-passagedata pid="9" name="Helppo: Kaiutin &amp; painonappi" tags="Valmis" position="800,850" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/images/juniorlogo.png&quot;
-alt=&quot;Tarvikkeet&quot; width=&quot;100&quot;&gt;
+ * Voit muokata ja siirrellä koodin osia, jos haluat saada sen toimimaan eri tavalla</tw-passagedata><tw-passagedata pid="9" name="Helppo: Kaiutin &amp; painonappi" tags="Valmis" position="800,850" size="100,100">$logo
+
 ###Kaiutin ja painonappi
 
  &#39;&#39;1. Tarvitset seuraavat osat&#39;&#39;
@@ -339,7 +390,8 @@ alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/images/koodausalusta.png&quot;
 alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 * Kopioi alta esimerkkikoodi ohjelmaan:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Nimetään painonappi muuttujana ”nappi” ja kirjoitetaan sen arvoksi digitaaliportin
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+// Nimetään painonappi muuttujana ”nappi” ja kirjoitetaan sen arvoksi digitaaliportin
 // numero, johon se on Arduinossa kiinnitetty. Muuttujaa ”nappi” käytetään myöhemmin
 // koodissa viittaamaan painonappiin, joka on tässä kytketty digitaaliporttiin 2.
 // Samoin nimetään kaiutin.
@@ -366,11 +418,10 @@ void loop() {
     noTone(kaiutin);        // Kaiutin pois päältä
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Lataa koodi ja olet valmis!
- * Voit muokata ja siirrellä koodin osia, jos haluat saada sen toimimaan eri tavalla</tw-passagedata><tw-passagedata pid="10" name="Helppo: Kaiutin &amp; valoisuus" tags="Valmis" position="800,725" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/images/juniorlogo.png&quot;
-alt=&quot;Tarvikkeet&quot; width=&quot;100&quot;&gt;
+ * Voit muokata ja siirrellä koodin osia, jos haluat saada sen toimimaan eri tavalla</tw-passagedata><tw-passagedata pid="10" name="Helppo: Kaiutin &amp; valoisuus" tags="Valmis" position="800,725" size="100,100">$logo
+
 ###Kaiutin ja valoisuus-sensori
 
  &#39;&#39;1. Tarvitset seuraavat osat&#39;&#39;
@@ -394,7 +445,8 @@ alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/images/koodausalusta.png&quot;
 alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 * Kopioi alta esimerkkikoodi ohjelmaan:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Nimetään Led-valo muuttujana ”led1” ja kirjoitetaan sen arvoksi digitaaliportin
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+// Nimetään Led-valo muuttujana ”led1” ja kirjoitetaan sen arvoksi digitaaliportin
 // numero, johon se on Arduinossa kiinnitetty. Muuttujaa ”led1” käytetään myöhemmin
 // koodissa viittaamaan Lediin, joka on tässä kytketty digitaaliporttiin 9
 // Samoin nimetään valoisuutta mittaava sensori siitä käytettävällä lyhenteellä &quot;ldr&quot; (light dependant resistor).
@@ -422,11 +474,10 @@ void loop() {
     noTone(kaiutin);      // Kaiutin pois päältä
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Lataa koodi ja olet valmis!
- * Voit muokata ja siirrellä koodin osia, jos haluat saada sen toimimaan eri tavalla</tw-passagedata><tw-passagedata pid="11" name="Helppo: Led &amp; etäisyys" tags="Valmis" position="600,600" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/images/juniorlogo.png&quot;
-alt=&quot;Tarvikkeet&quot; width=&quot;100&quot;&gt;
+ * Voit muokata ja siirrellä koodin osia, jos haluat saada sen toimimaan eri tavalla</tw-passagedata><tw-passagedata pid="11" name="Helppo: Led &amp; etäisyys" tags="Valmis" position="600,600" size="100,100">$logo
+
 ###Led-valo ja etäisyys-sensori
 
 &#39;&#39;1. Tarvitset seuraavat osat&#39;&#39;
@@ -450,7 +501,8 @@ alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/images/koodausalusta.png&quot;
 alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 * Kopioi alta esimerkkikoodi ohjelmaan:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Nimetään Led-valo muuttujana ”led1” ja kirjoitetaan sen arvoksi digitaaliportin
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+// Nimetään Led-valo muuttujana ”led1” ja kirjoitetaan sen arvoksi digitaaliportin
 // numero, johon se on Arduinossa kiinnitetty. Muuttujaa ”led1” käytetään myöhemmin
 // koodissa viittaamaan Lediin, joka on tässä kytketty digitaaliporttiin 13.
 int led1 = 13;    // Ledin 1 pinni
@@ -485,11 +537,11 @@ void loop() {
   } else {                     // Jos if ei toteudu, toteutetaan tämä komento
     digitalWrite(led1, HIGH);  // LED on päällä
   }
-}`&lt;/pre&gt;&lt;/div&gt;
+}
+`&lt;/code&gt;&lt;/pre&gt;
  * Lataa koodi ja olet valmis!
- * Voit muokata ja siirrellä koodin osia, jos haluat saada sen toimimaan eri tavalla</tw-passagedata><tw-passagedata pid="12" name="Helppo: Led &amp; painonappi" tags="Valmis" position="600,850" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/images/juniorlogo.png&quot;
-alt=&quot;Tarvikkeet&quot; width=&quot;100&quot;&gt;
+ * Voit muokata ja siirrellä koodin osia, jos haluat saada sen toimimaan eri tavalla</tw-passagedata><tw-passagedata pid="12" name="Helppo: Led &amp; painonappi" tags="Valmis" position="600,850" size="100,100">$logo
+
 ### Led-valo ja painonappi
 
  &#39;&#39;1. Tarvitset seuraavat osat&#39;&#39;
@@ -513,7 +565,8 @@ alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/images/koodausalusta.png&quot;
 alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 * Kopioi alta esimerkkikoodi ohjelmaan:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Nimetään Led-valo muuttujana ”led1” ja kirjoitetaan sen arvoksi digitaaliportin
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+// Nimetään Led-valo muuttujana ”led1” ja kirjoitetaan sen arvoksi digitaaliportin
 // numero, johon se on Arduinossa kiinnitetty. Muuttujaa ”led1” käytetään myöhemmin
 // koodissa viittaamaan Lediin, joka on tässä kytketty digitaaliporttiin 13.
 // Samoin nimetään nappi. Napin tilaa tarvitsemme myöhemmin, joten asetetaan sen arvoksi LOW.
@@ -539,11 +592,10 @@ void loop() {
     digitalWrite(led1, LOW);
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Lataa koodi ja olet valmis!
- * Voit muokata ja siirrellä koodin osia, jos haluat saada sen toimimaan eri tavalla</tw-passagedata><tw-passagedata pid="13" name="Helppo: Led &amp; valoisuus" tags="Valmis" position="600,725" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/images/juniorlogo.png&quot;
-alt=&quot;Tarvikkeet&quot; width=&quot;100&quot;&gt;
+ * Voit muokata ja siirrellä koodin osia, jos haluat saada sen toimimaan eri tavalla</tw-passagedata><tw-passagedata pid="13" name="Helppo: Led &amp; valoisuus" tags="Valmis" position="600,725" size="100,100">$logo
+
 ### Led-valo ja valoisuus-sensori
 
  &#39;&#39;1. Tarvitset seuraavat osat&#39;&#39;
@@ -568,7 +620,8 @@ alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/images/koodausalusta.png&quot;
 alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 * Kopioi alta esimerkkikoodi ohjelmaan:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Nimetään led-valo muuttujana ”led1” ja kirjoitetaan sen arvoksi digitaaliportin
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+/ Nimetään led-valo muuttujana ”led1” ja kirjoitetaan sen arvoksi digitaaliportin
 // numero, johon se on Arduinossa kiinnitetty. Muuttujaa ”led1” käytetään myöhemmin
 // koodissa viittaamaan Lediin, joka on tässä kytketty digitaaliporttiin 9
 // Samoin nimetään valoisuutta mittaava sensori siitä käytettävällä lyhenteellä &quot;ldr&quot; (light dependant resistor).
@@ -596,11 +649,9 @@ void loop() {
     digitalWrite(led1, LOW);
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Lataa koodi ja olet valmis!
- * Voit muokata ja siirrellä koodin osia, jos haluat saada sen toimimaan eri tavalla</tw-passagedata><tw-passagedata pid="14" name="haastava" tags="" position="1075,325" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+ * Voit muokata ja siirrellä koodin osia, jos haluat saada sen toimimaan eri tavalla</tw-passagedata><tw-passagedata pid="14" name="haastava" tags="" position="1075,325" size="100,100">$logo
 
 ### Valitse ulostulo ja sensori, joita haluat käyttää
 Seuraavaksi sinun tulee päättää, mitä osia haluat käyttää Arduinossasi. Alta löydät sekä helpolle että haastavalle vaikeustasolle sopivia ulostuloja ja sensoreita. 
@@ -620,9 +671,7 @@ Valitse sensori:
 (else-if: $ulostulo is &quot;Kaiutin&quot; and $sensori is &quot;Painonappi&quot; )[(go-to: &quot;Helppo: Kaiutin &amp; painonappi&quot;)]
 (else-if: $ulostulo is &quot;Servo&quot; and $sensori is &quot;Etäisyys&quot; )[(go-to: &quot;Haastava: Servo &amp; etäisyys&quot;)]
 (else-if: $ulostulo is &quot;Servo&quot; and $sensori is &quot;Valoisuus&quot; )[(go-to: &quot;Haastava: Servo &amp; valoisuus&quot;)]
-(else-if: $ulostulo is &quot;Servo&quot; and $sensori is &quot;Painonappi&quot; )[(go-to: &quot;Haastava: Servo &amp; painonappi&quot;)]]</tw-passagedata><tw-passagedata pid="15" name="helppo" tags="" position="925,325" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/images/juniorlogo.png&quot;
-alt=&quot;Logog&quot; width=&quot;100&quot;&gt;
+(else-if: $ulostulo is &quot;Servo&quot; and $sensori is &quot;Painonappi&quot; )[(go-to: &quot;Haastava: Servo &amp; painonappi&quot;)]]</tw-passagedata><tw-passagedata pid="15" name="helppo" tags="" position="925,325" size="100,100">$logo
 
 ### Valitse ulostulo ja sensori, joita haluat käyttää
 Seuraavaksi sinun tulee päättää, mitä osia haluat käyttää Arduinossasi. Alta löydät helpolle vaikeustasolle sopivia ulostuloja ja sensoreita.
