@@ -9,7 +9,7 @@
 </head>
 <body>
 <tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play Aistikoneet SE.</tw-noscript></noscript></tw-story>
-<tw-storydata name="Aistikoneet SE" startnode="13" creator="Twine" creator-version="2.12.0" format="Harlowe" format-version="3.3.9" ifid="b5a4d864-bd72-4a1b-8664-3f40ca3ca096" options="" tags="" zoom="0.6" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">tw-story {
+<tw-storydata name="Aistikoneet SE" startnode="13" creator="Twine" creator-version="2.12.1" format="Harlowe" format-version="3.3.9" ifid="b5a4d864-bd72-4a1b-8664-3f40ca3ca096" options="" tags="" zoom="0.6" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">tw-story {
   background-color: white;
   color: black;
   font-size: 20px;
@@ -47,6 +47,19 @@ pre {
   overflow: overlay;
 }
 
+pre {
+  border: 2px solid #cccccc;     /* border colour and thickness */
+  border-radius: 8px;            /* rounded corners (0 = square) */
+  overflow: hidden;              /* keeps the rounded corners clean */
+  margin: 1em 0;                 /* space above and below the block */
+}
+
+pre code.hljs {
+  background: #f5f5f5;           /* background colour */
+  padding: 1em;                  /* space between the border and the code */
+}
+
+
 .lang {
   color: #000000;
 }
@@ -58,9 +71,46 @@ pre {
 	favicon.type = "image/png";
 	favicon.href = "https://aaltojunior.github.io/Aistikoneet/images/juniorlogo.png";
 	document.head.appendChild(favicon);
-}());</script><tw-tag name="Valmis" color="green"></tw-tag><tw-passagedata pid="1" name="Easy: LED &amp; Button" tags="Valmis" position="600,850" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+}());
+
+
+(function () {
+  var base = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/';
+
+  // Arduino IDE 2 theme
+  var css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = 'https://aaltojunior.github.io/Aistikoneet/styles/arduino.css';
+  document.head.appendChild(css);
+
+  // Load highlight.js first, then the Arduino language, then highlight
+  loadScript(base + 'highlight.min.js', function () {
+    loadScript(base + 'languages/arduino.min.js', function () {
+      hljs.configure({ ignoreUnescapedHTML: true });
+      highlightAll();
+      // Harlowe redraws the page on every passage, so re-run on changes
+      new MutationObserver(highlightAll)
+        .observe(document.body, { childList: true, subtree: true });
+    });
+  });
+
+  function loadScript(src, done) {
+    var s = document.createElement('script');
+    s.src = src;
+    s.onload = done;
+    document.head.appendChild(s);
+  }
+
+  function highlightAll() {
+    document.querySelectorAll('pre code:not([data-highlighted])').forEach(function (el) {
+      // Harlowe turns newlines into <br>; convert back or lines merge
+      el.querySelectorAll('br').forEach(function (br) { br.replaceWith('\n'); });
+      el.textContent = el.textContent.trim();
+      hljs.highlightElement(el);
+    });
+  }
+})();</script><tw-tag name="Valmis" color="green"></tw-tag><tw-passagedata pid="1" name="Easy: LED &amp; Button" tags="Valmis" position="600,850" size="100,100">$logo
+
 ###LED och knapp
 
 &#39;&#39;1. Du behöver följande delar&#39;&#39;
@@ -84,7 +134,8 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Kopiera exempelkoden till Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Vi namnger LED-lampan med variabeln &quot;led1&quot; och anger numret på den digitala pin 
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+// Vi namnger LED-lampan med variabeln &quot;led1&quot; och anger numret på den digitala pin 
 // som LED-lampan är ansluten till på Arduino-kortet. Variabeln &quot;led1&quot; används senare 
 // i koden för att hänvisa till LED-lampan, som i det här exemplet är ansluten till digital pin 13. 
 // På samma sätt namnger vi knappen. Vi behöver knappens tillstånd senare, så vi ger //variabeln värdet LOW.
@@ -110,11 +161,10 @@ void loop() {
     digitalWrite(led1, LOW);
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Ladda upp koden - klart!
- * Du kan ändra och flytta delar av koden för att få den att fungera på ett annat sätt.</tw-passagedata><tw-passagedata pid="2" name="Easy: LED &amp; Distance" tags="Valmis" position="600,600" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+ * Du kan ändra och flytta delar av koden för att få den att fungera på ett annat sätt.</tw-passagedata><tw-passagedata pid="2" name="Easy: LED &amp; Distance" tags="Valmis" position="600,600" size="100,100">$logo
+
 ###LED och avståndssensor
 
 &#39;&#39;1. Du behöver följande delar&#39;&#39;
@@ -138,7 +188,8 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Kopiera exempelkoden till Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Vi namnger LED-lampan med variabeln &quot;led1&quot; och anger numret på den digitala pin som 
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+// Vi namnger LED-lampan med variabeln &quot;led1&quot; och anger numret på den digitala pin som 
 //LED-lampan är ansluten till på Arduino-kortet.  
 // Variabeln ”led1” används senare i koden för att hänvisa till LED-lampan. 
 // I det här exemplet är LED-lampan ansluten till digital pin 13. 
@@ -175,11 +226,10 @@ void loop() {
     digitalWrite(led1, HIGH);  // LED-lampan är tänd
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Ladda upp koden - klart!
- * Du kan ändra och flytta delar av koden för att få den att fungera på ett annat sätt.</tw-passagedata><tw-passagedata pid="3" name="Easy: LED &amp; Light level" tags="Valmis" position="600,725" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+ * Du kan ändra och flytta delar av koden för att få den att fungera på ett annat sätt.</tw-passagedata><tw-passagedata pid="3" name="Easy: LED &amp; Light level" tags="Valmis" position="600,725" size="100,100">$logo
+
 ### LED och ljussensor
 
  &#39;&#39;1. Du behöver följande delar&#39;&#39;
@@ -204,7 +254,8 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Kopiera exempelkoden till Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Vi namnger LED-lampan med variabeln  &quot;led1&quot; 
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+// Vi namnger LED-lampan med variabeln  &quot;led1&quot; 
 // och anger numret på den digitala pin som LED-lampan är ansluten 
 // till på Arduino-kortet. Variabeln &quot;led1&quot; används senare i koden 
 // för att hänvisa till LED-lampan, som i det här exemplet är ansluten till digital pin 9. 
@@ -233,11 +284,10 @@ void loop() {
     digitalWrite(led1, LOW);
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Ladda upp koden - klart!
- * Du kan ändra och flytta delar av koden för att få den att fungera på ett annat sätt.</tw-passagedata><tw-passagedata pid="4" name="Easy: Speaker &amp; Button" tags="Valmis" position="800,850" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+ * Du kan ändra och flytta delar av koden för att få den att fungera på ett annat sätt.</tw-passagedata><tw-passagedata pid="4" name="Easy: Speaker &amp; Button" tags="Valmis" position="800,850" size="100,100">$logo
+
 ###Högtalare och knapp
 
 &#39;&#39;1. Du behöver följande delar&#39;&#39;
@@ -261,7 +311,8 @@ alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/koodausalusta.png&quot;
 alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 * Kopiera exempelkoden till Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Vi namnger tryckknappen med variabeln &quot;nappi&quot; och anger numret på den digitala pin 
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+// Vi namnger tryckknappen med variabeln &quot;nappi&quot; och anger numret på den digitala pin 
 // som knappen är ansluten till på Arduino-kortet. Variabeln &quot;nappi&quot; används senare 
 // i koden för att hänvisa till tryckknappen, som i det här exemplet är ansluten till digital pin 2. 
 // På samma sätt namnger vi högtalaren (kaiutin). 
@@ -288,11 +339,10 @@ void loop() {
     noTone(kaiutin);        // Stänger av högtalaren
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Ladda upp koden - klart!
- * Du kan ändra och flytta delar av koden för att få den att fungera på ett annat sätt.</tw-passagedata><tw-passagedata pid="5" name="Easy: Speaker &amp; Distance" tags="Valmis" position="800,600" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+ * Du kan ändra och flytta delar av koden för att få den att fungera på ett annat sätt.</tw-passagedata><tw-passagedata pid="5" name="Easy: Speaker &amp; Distance" tags="Valmis" position="800,600" size="100,100">$logo
+
 ###Högtalare och avståndssensor
 
 &#39;&#39;1. Du behöver följande delar&#39;&#39;
@@ -316,7 +366,8 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Kopiera exempelkoden till Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Vi namnger högtalaren med variabeln &quot;kaiutin&quot; och anger numret på den digitala pin 
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+// Vi namnger högtalaren med variabeln &quot;kaiutin&quot; och anger numret på den digitala pin 
 // som högtalaren är ansluten till på Arduino-kortet. Variabeln &quot;kaiutin&quot; används senare 
 // i koden för att hänvisa till högtalaren, som i det här exemplet är ansluten till digital pin 6. 
 int kaiutin = 6;  // Pinnen som högtalaren är ansluten till
@@ -353,11 +404,10 @@ void loop() {
     noTone(kaiutin);       // Stänger av högtalaren
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Ladda upp koden - klart!
- * Du kan ändra och flytta delar av koden för att få den att fungera på ett annat sätt.</tw-passagedata><tw-passagedata pid="6" name="Easy: Speaker &amp; Light level" tags="Valmis" position="800,725" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+ * Du kan ändra och flytta delar av koden för att få den att fungera på ett annat sätt.</tw-passagedata><tw-passagedata pid="6" name="Easy: Speaker &amp; Light level" tags="Valmis" position="800,725" size="100,100">$logo
+
 ###Högtalare och ljussensor
 
 &#39;&#39;1. Du behöver följande delar&#39;&#39;
@@ -381,7 +431,8 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Kopiera exempelkoden till Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Vi namnger högtalaren med variabeln &quot;kaiutin&quot; och anger numret på den digitala pin 
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+// Vi namnger högtalaren med variabeln &quot;kaiutin&quot; och anger numret på den digitala pin 
 // som högtalaren är ansluten till på Arduino-kortet. Variabeln &quot;kaiutin&quot; används senare 
 // i koden för att hänvisa till högtalaren, som i det här exemplet är ansluten till digital pin 3. 
 // På samma sätt namnger vi sensorn som mäter ljusstyrkan med förkortningen &quot;ldr&quot;  (light dependent resistor). 
@@ -409,11 +460,10 @@ void loop() {
     noTone(kaiutin);      // Stänger av högtalaren
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Ladda upp koden - klart!
- * Du kan ändra och flytta delar av koden för att få den att fungera på ett annat sätt.</tw-passagedata><tw-passagedata pid="7" name="Haastava: Kaiutin &amp; lämpötila" tags="" position="800,975" size="100,100"></tw-passagedata><tw-passagedata pid="8" name="Haastava: Led &amp; lämpötila" tags="" position="600,975" size="100,100"></tw-passagedata><tw-passagedata pid="9" name="Haastava: Servo &amp; lämpötila" tags="" position="1000,975" size="100,100"></tw-passagedata><tw-passagedata pid="10" name="Hard: Servo &amp; Button" tags="Valmis" position="1000,850" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+ * Du kan ändra och flytta delar av koden för att få den att fungera på ett annat sätt.</tw-passagedata><tw-passagedata pid="7" name="Haastava: Kaiutin &amp; lämpötila" tags="" position="800,975" size="100,100"></tw-passagedata><tw-passagedata pid="8" name="Haastava: Led &amp; lämpötila" tags="" position="600,975" size="100,100"></tw-passagedata><tw-passagedata pid="9" name="Haastava: Servo &amp; lämpötila" tags="" position="1000,975" size="100,100"></tw-passagedata><tw-passagedata pid="10" name="Hard: Servo &amp; Button" tags="Valmis" position="1000,850" size="100,100">$logo
+
 ###Servo och knapp
 
 &#39;&#39;1. Du behöver följande delar&#39;&#39;
@@ -438,7 +488,8 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Kopiera exempelkoden till Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`#include &lt;Servo.h&gt;
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+#include &lt;Servo.h&gt;
 
 Servo myservo;
 int nappi = 2;
@@ -466,11 +517,10 @@ void loop() {
     delay(500); // Ger servon tid att nå den nya positionen
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Ladda upp koden - klart!
- * Du kan ändra och flytta delar av koden för att få den att fungera på ett annat sätt.</tw-passagedata><tw-passagedata pid="11" name="Hard: Servo &amp; Light level" tags="Valmis" position="1000,725" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+ * Du kan ändra och flytta delar av koden för att få den att fungera på ett annat sätt.</tw-passagedata><tw-passagedata pid="11" name="Hard: Servo &amp; Light level" tags="Valmis" position="1000,725" size="100,100">$logo
+
 ###Servo och ljussensor
 
 &#39;&#39;1. Du behöver följande delar&#39;&#39;
@@ -494,7 +544,8 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Kopiera exempelkoden till Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`#include &lt;Servo.h&gt;
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+#include &lt;Servo.h&gt;
 
 Servo myservo;
 int servoPin = 6;
@@ -514,11 +565,10 @@ void loop() {
   int angle = map(ldrStatus, 200, 700, 0, 180);  // Omvandlar värdet från ldrStatus till en vinkel och sparar den i variabeln angle
   myservo.write(angle);
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Ladda upp koden - klart!
- * Du kan ändra och flytta delar av koden för att få den att fungera på ett annat sätt.</tw-passagedata><tw-passagedata pid="12" name="Hard: Servo &amp; distance" tags="Valmis" position="1000,600" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+ * Du kan ändra och flytta delar av koden för att få den att fungera på ett annat sätt.</tw-passagedata><tw-passagedata pid="12" name="Hard: Servo &amp; distance" tags="Valmis" position="1000,600" size="100,100">$logo
+
 ###Servo och avståndssensor
 
 &#39;&#39;1. Du behöver följande delar&#39;&#39;
@@ -542,7 +592,8 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/se/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Kopiera exempelkoden till Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`#include &lt;Servo.h&gt;
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+#include &lt;Servo.h&gt;
 
 Servo myservo;
 int trigPin = 3;  // TRIG-pinni
@@ -579,13 +630,16 @@ void loop() {
   }
   delay(500);
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Ladda upp koden - klart!
  * Du kan ändra och flytta delar av koden för att få den att fungera på ett annat sätt.</tw-passagedata><tw-passagedata pid="13" name="Start" tags="" position="1000,200" size="100,100">(align: &quot;===&gt;&quot;)[&lt;a class=&quot;lang&quot; href=&quot;https://aaltojunior.github.io/Aistikoneet/&quot;&gt;Suomeksi!&lt;/a&gt;]
 (align: &quot;===&gt;&quot;)[&lt;a class=&quot;lang&quot; href=&quot;https://aaltojunior.github.io/Aistikoneet/en/&quot;&gt;In English!&lt;/a&gt;]
-&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+
+(set: $logo to &quot;&lt;img src=&#39;https://aaltojunior.github.io/Aistikoneet/se/images/juniorlogo.png&#39;
+alt=&#39;Logo&#39; width=&#39;100&#39;&gt;&quot;)
+
+$logo
+
 
 ### Arduino och  Sensorer
 
@@ -601,9 +655,8 @@ Välkommen till Aalto Universitetet Junior Arduino handledningarna! Den här gui
 * du kan använda Arduino eller redan är bekant med programmering
 * du vill använda en servomotor i ditt projekt
 (align:&quot;&lt;==&quot;)+(box:&quot;=XX=&quot;)[[[utmanande]]]
-|==|</tw-passagedata><tw-passagedata pid="14" name="lätt" tags="" position="925,325" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+|==|</tw-passagedata><tw-passagedata pid="14" name="lätt" tags="" position="925,325" size="100,100">$logo
+
 
 ### Välj en utgång och sensor du vill använda
 Nästa steg är att bestämma vilka delar du vill använda i din Arduino. Nedan hittar du utgångar och sensorer som passar för en lätt nivå.
@@ -620,9 +673,8 @@ Nästa steg är att bestämma vilka delar du vill använda i din Arduino. Nedan 
 (else-if: $ulostulo is &quot;LED&quot; and $sensori is &quot;Knapp&quot; )[(go-to: &quot;Easy: LED &amp; Button&quot;)]
 (else-if: $ulostulo is &quot;Högtalare&quot; and $sensori is &quot;Avstånd&quot;)[(go-to: &quot;Easy: Speaker &amp; Avstånd&quot;)]
 (else-if: $ulostulo is &quot;Högtalare&quot; and $sensori is &quot;Ljusnivå&quot; )[(go-to: &quot;Easy: Speaker &amp; Light level&quot;)]
-(else-if: $ulostulo is &quot;Högtalare&quot; and $sensori is &quot;Knapp&quot; )[(go-to: &quot;Easy: Speaker &amp; Button&quot;)]]</tw-passagedata><tw-passagedata pid="15" name="utmanande" tags="" position="1075,325" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+(else-if: $ulostulo is &quot;Högtalare&quot; and $sensori is &quot;Knapp&quot; )[(go-to: &quot;Easy: Speaker &amp; Button&quot;)]]</tw-passagedata><tw-passagedata pid="15" name="utmanande" tags="" position="1075,325" size="100,100">$logo
+
 
 ### Välj en utgång och sensor du vill använda
 Nästa steg är att bestämma vilka delar du vill använda i din Arduino. Nedan hittar du utgångar och sensorer som passar för en utmanande nivå.

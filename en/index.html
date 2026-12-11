@@ -47,6 +47,18 @@ pre {
   overflow: overlay;
 }
 
+pre {
+  border: 2px solid #cccccc;     /* border colour and thickness */
+  border-radius: 8px;            /* rounded corners (0 = square) */
+  overflow: hidden;              /* keeps the rounded corners clean */
+  margin: 1em 0;                 /* space above and below the block */
+}
+
+pre code.hljs {
+  background: #f5f5f5;           /* background colour */
+  padding: 1em;                  /* space between the border and the code */
+}
+
 .lang {
   color: #000000;
 }
@@ -58,9 +70,46 @@ pre {
 	favicon.type = "image/png";
 	favicon.href = "https://aaltojunior.github.io/Aistikoneet/images/juniorlogo.png";
 	document.head.appendChild(favicon);
-}());</script><tw-tag name="Valmis" color="green"></tw-tag><tw-passagedata pid="1" name="Easy: LED &amp; Button" tags="Valmis" position="600,850" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+}());
+
+
+(function () {
+  var base = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/';
+
+  // Arduino IDE 2 theme
+  var css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = 'https://aaltojunior.github.io/Aistikoneet/styles/arduino.css';
+  document.head.appendChild(css);
+
+  // Load highlight.js first, then the Arduino language, then highlight
+  loadScript(base + 'highlight.min.js', function () {
+    loadScript(base + 'languages/arduino.min.js', function () {
+      hljs.configure({ ignoreUnescapedHTML: true });
+      highlightAll();
+      // Harlowe redraws the page on every passage, so re-run on changes
+      new MutationObserver(highlightAll)
+        .observe(document.body, { childList: true, subtree: true });
+    });
+  });
+
+  function loadScript(src, done) {
+    var s = document.createElement('script');
+    s.src = src;
+    s.onload = done;
+    document.head.appendChild(s);
+  }
+
+  function highlightAll() {
+    document.querySelectorAll('pre code:not([data-highlighted])').forEach(function (el) {
+      // Harlowe turns newlines into <br>; convert back or lines merge
+      el.querySelectorAll('br').forEach(function (br) { br.replaceWith('\n'); });
+      el.textContent = el.textContent.trim();
+      hljs.highlightElement(el);
+    });
+  }
+})();</script><tw-tag name="Valmis" color="green"></tw-tag><tw-passagedata pid="1" name="Easy: LED &amp; Button" tags="Valmis" position="600,850" size="100,100">$logo
+
 ### LED and button
 
 &#39;&#39;1. You will need the following equipment&#39;&#39;
@@ -84,7 +133,8 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Copy the example code to the Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Name the LED as the variable &quot;led1&quot; and set it to the digital pin
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+// Name the LED as the variable &quot;led1&quot; and set it to the digital pin
 // number to which it is connected on the Arduino. The variable &quot;led1&quot; will be used later
 // in the code to refer to the LED, which in this case is connected to digital pin 13.
 // Similarly, name the button. We will need the button’s state later, so set its initial value to LOW.
@@ -110,11 +160,10 @@ void loop() {
     digitalWrite(led1, LOW);
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Upload code and you are ready!
- * You can edit the code to change the functionality.</tw-passagedata><tw-passagedata pid="2" name="Easy: LED &amp; Distance" tags="Valmis" position="600,600" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+ * You can edit the code to change the functionality.</tw-passagedata><tw-passagedata pid="2" name="Easy: LED &amp; Distance" tags="Valmis" position="600,600" size="100,100">$logo
+
 ###LED and Distance sensor
 
 &#39;&#39;1. You will need the following equipment&#39;&#39;
@@ -138,7 +187,8 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Copy the example code to the Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Name the LED as the variable &quot;led1&quot; and set it to the digital pin
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+// Name the LED as the variable &quot;led1&quot; and set it to the digital pin
 // number to which it is connected on the Arduino. The variable &quot;led1&quot; will be used later
 // in the code to refer to the LED, which in this case is connected to digital pin 13.
 int led1 = 13;    // LED 1 pin
@@ -175,11 +225,10 @@ void loop() {
     digitalWrite(led1, HIGH);  // LED is on
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Upload code and you are ready!
- * You can edit the code to change the functionality.</tw-passagedata><tw-passagedata pid="3" name="Easy: LED &amp; Light level" tags="Valmis" position="600,725" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+ * You can edit the code to change the functionality.</tw-passagedata><tw-passagedata pid="3" name="Easy: LED &amp; Light level" tags="Valmis" position="600,725" size="100,100">$logo
+
 ### LED and Ligh Sensor
 
  &#39;&#39;1. You will need the following equipmentt&#39;&#39;
@@ -204,7 +253,8 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Copy the example code to the Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Name the LED as a variable “led1” and assign it the number of the digital pin 
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+/ Name the LED as a variable “led1” and assign it the number of the digital pin 
 // to which it is connected on the Arduino. The variable “led1” will be used later 
 // in the code to refer to the LED, which in this case is connected to digital pin 9. 
 // Similarly, name the light-measuring sensor with the abbreviation “ldr” (light dependent resistor).
@@ -232,11 +282,10 @@ void loop() {
     digitalWrite(led1, LOW);
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Upload code and you are ready!
- * You can edit the code to change the functionality.</tw-passagedata><tw-passagedata pid="4" name="Easy: Speaker &amp; Button" tags="Valmis" position="800,850" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+ * You can edit the code to change the functionality.</tw-passagedata><tw-passagedata pid="4" name="Easy: Speaker &amp; Button" tags="Valmis" position="800,850" size="100,100">$logo
+
 ###Speaker and Button
 
 &#39;&#39;1. You will need the following equipment&#39;&#39;
@@ -260,7 +309,8 @@ alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/koodausalusta.png&quot;
 alt=&quot;Kuva kytkennästä&quot; width=&quot;800&quot;&gt;
 * Copy the example code to the Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Name the button as the variable &quot;nappi&quot; and set its value to the number of the
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+// Name the button as the variable &quot;nappi&quot; and set its value to the number of the
 // digital pin to which it is connected on the Arduino. The variable &quot;nappi&quot; is used
 // later in the code to refer to the push button, which in this case is connected to digital pin 2.
 // Similarly, name the speaker.
@@ -287,11 +337,10 @@ void loop() {
     noTone(kaiutin);        // Turn the speaker off
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Upload code and you are ready!
- * You can edit the code to change the functionality.</tw-passagedata><tw-passagedata pid="5" name="Easy: Speaker &amp; Distance" tags="Valmis" position="800,600" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+ * You can edit the code to change the functionality.</tw-passagedata><tw-passagedata pid="5" name="Easy: Speaker &amp; Distance" tags="Valmis" position="800,600" size="100,100">$logo
+
 ###Speaker and Distance
 
 &#39;&#39;1. You will need the following equipment&#39;&#39;
@@ -315,7 +364,8 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Copy the example code to the Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Name the speaker as the variable &quot;kaiutin&quot; and set its value to the number of the
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+// Name the speaker as the variable &quot;kaiutin&quot; and set its value to the number of the
 // digital pin to which it is connected on the Arduino. The variable &quot;kaiutin&quot; is used
 // later in the code to refer to the speaker, which here is connected to digital pin 6.
 int kaiutin = 6;  // Speaker pin
@@ -352,11 +402,10 @@ void loop() {
     noTone(kaiutin);       // Turn the speaker off
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Upload code and you are ready!
- * You can edit the code to change the functionality.</tw-passagedata><tw-passagedata pid="6" name="Easy: Speaker &amp; Light level" tags="Valmis" position="800,725" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+ * You can edit the code to change the functionality.</tw-passagedata><tw-passagedata pid="6" name="Easy: Speaker &amp; Light level" tags="Valmis" position="800,725" size="100,100">$logo
+
 ###Speaker and Light level
 
 &#39;&#39;1. You will need the following equipment&#39;&#39;
@@ -380,7 +429,8 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Copy the example code to the Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`// Name the speaker as the variable &quot;kaiutin&quot; and set its value to the number of the
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+// Name the speaker as the variable &quot;kaiutin&quot; and set its value to the number of the
 // digital pin to which it is connected on the Arduino. The variable &quot;kaiutin&quot; is used
 // later in the code to refer to the speaker, which in this case is connected to digital pin 3.
 int kaiutin = 3;
@@ -407,11 +457,10 @@ void loop() {
     noTone(kaiutin);      // Turn the speaker off
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Upload code and you are ready!
- * You can edit the code to change the functionality.</tw-passagedata><tw-passagedata pid="7" name="Haastava: Kaiutin &amp; lämpötila" tags="" position="800,975" size="100,100"></tw-passagedata><tw-passagedata pid="8" name="Haastava: Led &amp; lämpötila" tags="" position="600,975" size="100,100"></tw-passagedata><tw-passagedata pid="9" name="Haastava: Servo &amp; lämpötila" tags="" position="1000,975" size="100,100"></tw-passagedata><tw-passagedata pid="10" name="Hard: Servo &amp; Button" tags="Valmis" position="1000,850" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+ * You can edit the code to change the functionality.</tw-passagedata><tw-passagedata pid="7" name="Haastava: Kaiutin &amp; lämpötila" tags="" position="800,975" size="100,100"></tw-passagedata><tw-passagedata pid="8" name="Haastava: Led &amp; lämpötila" tags="" position="600,975" size="100,100"></tw-passagedata><tw-passagedata pid="9" name="Haastava: Servo &amp; lämpötila" tags="" position="1000,975" size="100,100"></tw-passagedata><tw-passagedata pid="10" name="Hard: Servo &amp; Button" tags="Valmis" position="1000,850" size="100,100">$logo
+
 ###Servo and Button
 
 &#39;&#39;1. You will need the following equipment&#39;&#39;
@@ -436,7 +485,8 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Copy the example code to the Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`#include &lt;Servo.h&gt;
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+#include &lt;Servo.h&gt;
 
 Servo myservo;
 int nappi = 2;
@@ -464,11 +514,10 @@ void loop() {
     delay(500); // take into account how long it takes for the servo to rotate to the desired position
   }
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Upload code and you are ready!
- * You can edit the code to change the functionality.</tw-passagedata><tw-passagedata pid="11" name="Hard: Servo &amp; Light level" tags="Valmis" position="1000,725" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+ * You can edit the code to change the functionality.</tw-passagedata><tw-passagedata pid="11" name="Hard: Servo &amp; Light level" tags="Valmis" position="1000,725" size="100,100">$logo
+
 ###Servo and Light level
 
 &#39;&#39;1. You will need the following equipment&#39;&#39;
@@ -492,7 +541,8 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Copy the example code to the Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`#include &lt;Servo.h&gt;
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+#include &lt;Servo.h&gt;
 
 Servo myservo;
 int servoPin = 6;
@@ -512,11 +562,10 @@ void loop() {
   int angle = map(ldrStatus, 200, 700, 0, 180);  // Convert ldrStatus into an angle stored in the variable &quot;angle&quot;
   myservo.write(angle);
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Upload code and you are ready!
- * You can edit the code to change the functionality.</tw-passagedata><tw-passagedata pid="12" name="Hard: Servo &amp; distance" tags="Valmis" position="1000,600" size="100,100">&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+ * You can edit the code to change the functionality.</tw-passagedata><tw-passagedata pid="12" name="Hard: Servo &amp; distance" tags="Valmis" position="1000,600" size="100,100">$logo
+
 ###Servo and Distance
 
 &#39;&#39;1. You will need the following equipment&#39;&#39;
@@ -540,7 +589,8 @@ alt=&quot;Circuit&quot; width=&quot;800&quot;&gt;
 src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/koodausalusta.png&quot;
 alt=&quot;IDE&quot; width=&quot;800&quot;&gt;
 * Copy the example code to the Arduino IDE:
-&lt;div class=&quot;message&quot;&gt;&lt;pre&gt;`#include &lt;Servo.h&gt;
+&lt;pre&gt;&lt;code class=&quot;language-arduino&quot;&gt;`
+#include &lt;Servo.h&gt;
 
 Servo myservo;
 int trigPin = 3;  // TRIG-pin
@@ -577,13 +627,17 @@ void loop() {
   }
   delay(500);
 }
-`&lt;/pre&gt;&lt;/div&gt;
+`&lt;/code&gt;&lt;/pre&gt;
  * Upload code and you are ready!
  * You can edit the code to change the functionality.</tw-passagedata><tw-passagedata pid="13" name="Start" tags="" position="1000,200" size="100,100">(align: &quot;===&gt;&quot;)[&lt;a class=&quot;lang&quot; href=&quot;https://aaltojunior.github.io/Aistikoneet/&quot;&gt;Suomeksi!&lt;/a&gt;]
 (align: &quot;===&gt;&quot;)[&lt;a class=&quot;lang&quot; href=&quot;https://aaltojunior.github.io/Aistikoneet/se/&quot;&gt;På Svenska!&lt;/a&gt;]
-&lt;img
-src=&quot;https://aaltojunior.github.io/Aistikoneet/en/images/juniorlogo.png&quot;
-alt=&quot;Logo&quot; width=&quot;100&quot;&gt;
+
+
+(set: $logo to &quot;&lt;img src=&#39;https://aaltojunior.github.io/Aistikoneet/en/images/juniorlogo.png&#39;
+alt=&#39;Logo&#39; width=&#39;100&#39;&gt;&quot;)
+
+$logo
+
 
 ### Arduino and Sensors
 
