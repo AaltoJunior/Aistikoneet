@@ -11,44 +11,40 @@ pre code.hljs {
 
 code.hljs { padding: 3px 5px; }
 
-/* Background and normal text (dark slate grey) */
+/* Background and normal text */
 .hljs {
   background: #ffffff;
-  color: #4e5b61;
+  color: #434f54;
 }
 
-/* Comments: light grey */
+/* Comments */
 .hljs-comment,
 .hljs-quote {
   color: #95a5a6;
 }
 
-/* Types and keywords: void, int, if, for, return ... (teal) */
+/* Types and keywords: void, int, const, char, if, for, return ... */
 .hljs-keyword,
 .hljs-type {
   color: #00979d;
 }
 
-/* Functions: setup, loop, pinMode, digitalWrite, delay (orange) */
+/* Functions and built-ins: setup, loop, Serial, begin, pinMode, delay ... */
 .hljs-title,
 .hljs-title.function_,
 .hljs-built_in {
   color: #d35400;
 }
 
-/* Constants: LED_BUILTIN, HIGH, LOW, OUTPUT (same as normal text) */
+/* Constants (LED_BUILTIN, HIGH, LOW, OUTPUT), variables, parameters */
 .hljs-literal,
 .hljs-variable,
 .hljs-params {
-  color: #4e5b61;
+  color: #434f54;
 }
 
-/* Numbers */
-.hljs-number {
-  color: #4e5b61;
-}
-
-/* Strings */
+/* Numbers and strings: dark teal */
+.hljs-number,
 .hljs-string {
   color: #005c5f;
 }
@@ -56,7 +52,7 @@ code.hljs { padding: 3px 5px; }
 /* #include, #define */
 .hljs-meta,
 .hljs-meta .hljs-keyword {
-  color: #5e6d03;
+  color: #728e00;
 }
 .hljs-meta .hljs-string {
   color: #005c5f;
